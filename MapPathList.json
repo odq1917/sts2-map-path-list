@@ -1,0 +1,10 @@
+{
+  "id": "MapPathList",
+  "name": "Map Path List",
+  "author": "odq1917",
+  "description": "Adds a button on the map screen that lists every possible route from your current position to the boss, with counts of elites, rests, shops and more. Click a route to highlight it.",
+  "version": "1.0.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": false
+}

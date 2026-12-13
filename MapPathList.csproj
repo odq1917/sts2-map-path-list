@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MapPathList</AssemblyName>
+    <RootNamespace>MapPathList</RootNamespace>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <!-- Override with: dotnet build -p:GameDir="D:\SteamLibrary\steamapps\common\Slay the Spire 2" -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files\Steam\steamapps\common\Slay the Spire 2</GameDir>
+    <GameData>$(GameDir)\data_sts2_windows_x86_64</GameData>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="sts2"><HintPath>$(GameData)\sts2.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GodotSharp"><HintPath>$(GameData)\GodotSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameData)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="Install" AfterTargets="Build" Condition="'$(SkipInstall)' != 'true' And Exists('$(GameDir)')">
+    <MakeDir Directories="$(GameDir)\mods\MapPathList" />
+    <Copy SourceFiles="$(OutDir)MapPathList.dll;MapPathList.json" DestinationFolder="$(GameDir)\mods\MapPathList" />
+  </Target>
+</Project>
